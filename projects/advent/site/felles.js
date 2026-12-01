@@ -2,9 +2,10 @@
 //
 // Every puzzle type exports a function (opgave, { week, slug }) that returns the
 // task interface app.js drives:
-//   { el, activate(), deactivate(), isSolved(), reset(), onSolved(fn) }
+//   { el, activate(), deactivate(), isSolved(), reset(), onSolved(fn), solve() }
 // taskShell() implements that interface; a puzzle only renders its locked view
-// and calls solve() when it is done.
+// and calls solve() when it is done. app.js calls solve() itself when the week
+// is unlocked with its code ("Løs med kode").
 
 // Debug mode: ?debug in the URL turns it on for the rest of the visit (also
 // across links, back and forward), ?nodebug turns it off again.
@@ -106,6 +107,7 @@ export function taskShell(opgave, { week, slug }, { renderLocked, renderSolved =
       showLocked();
     },
     onSolved: (fn) => listeners.push(fn),
+    solve: () => { if (solved.get() !== true) solve(); },
   };
 }
 

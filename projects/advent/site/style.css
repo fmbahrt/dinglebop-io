@@ -421,6 +421,8 @@ h1 {
   margin-top: 1.25rem;
 }
 .task-actions .btn { margin-top: 0; }
+/* "Løs med kode": the code field gets a row of its own under the buttons. */
+.task-actions .code-unlock { flex-basis: 100%; max-width: 26rem; margin-top: 0; }
 
 /* Hold-to-reveal hint button: --p (0..1) fills it from the left. */
 /* ---------- Inline camera scanner ---------- */
