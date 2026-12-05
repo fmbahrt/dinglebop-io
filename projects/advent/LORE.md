@@ -27,7 +27,7 @@ Hans motiv (skifter lidt efter humør):
 |---|---|---|
 | **Finn** | Mesterhjernen. Hund. | Skriver breve til "Kære Anne". Skriver under med **"Finn 🐾"**. Altid et PS om godbidder. Taler i CAPS, når han er vigtig. |
 | **Anne** | Heltinden | Skal klare prøverne. Hader escape rooms (det ved Finn godt, han håber hun leger med alligevel). Finn er bange for, at hun er for klog. |
-| **Brian** | Gusmesteren. Finns håndlanger i rum 1. Finns rival. | Høj og tynd, i en alt for lille kilt. Elsker Disturbed og tobaksolie. Siger: *"Så er der kun 5 øsninger endnu 😏"*. Blev bestukket med én godbid (tog to). Finn er SYGT jaloux på ham, fordi Anne og jeg snakker om ham hele tiden. |
+| **Brian** | Gusmesteren. Finns håndlanger i rum 3. Finns rival. | Høj og tynd, i en alt for lille kilt. Elsker Disturbed og tobaksolie. Siger: *"Så er der kun 5 øsninger endnu 😏"*. Blev bestukket med én godbid (tog to). Finn er SYGT jaloux på ham, fordi Anne og jeg snakker om ham hele tiden. |
 | **Kisten** | Det fysiske bevis | Gaverne ligger i den. 4-cifret hængelås. |
 
 ## Running gags
@@ -58,8 +58,8 @@ stilles til de fire tal i rækkefølge: rum 1, 2, 3, 4.**
 | Rum | Søndag | Tema | Ciffer |
 |---|---|---|---|
 | 1 | 29. nov | Ferien på Sicilien 🍋 | **4** |
-| 2 | 6. dec | Saunagus 🧖 | **9** |
-| 3 | 13. dec | Hyggeaften 🛋️ | **7** |
+| 2 | 6. dec | Hyggeaften 🛋️ | **9** |
+| 3 | 13. dec | Saunagus 🧖 | **7** |
 | 4 | 20. dec | Køreturen hjem 🚗 | **6** |
 | 🎁 | Efter rum 4 | Kisten åbnes | **4 9 7 6** |
 
@@ -79,29 +79,29 @@ stilles til de fire tal i rækkefølge: rum 1, 2, 3, 4.**
   - Finn sidder klar ved siden af en kuffert med solbriller på: *"Jeg er pakket. Jeg venter bare på mit postkort."*
   - Hint-nudge: *"Et postkort fra Sicilien er ikke noget værd, hvis jeg ikke er på det."*
 
-### Rum 2 · Saunagus 🧖 (6. dec)
+### Rum 2 · Hyggeaften 🛋️ (6. dec)
 
-- **Historien:** Finn er jaloux på Brian, for vi snakker om ham hele tiden ("Har du set Brians kilt?"). Så han har givet andet ciffer til Brian: *"Hvis han er så fantastisk, kan han jo passe på det."* Brian blev betalt med en godbid (tog to). Hun skal booke gussen, tjekke ind og overleve tre runder med Brian.
-- **Finns motiv:** Jalousi. Saunaen er det eneste sted, han ikke kan komme med, og når vi kommer hjem, taler vi kun om Brian. Han prøvede selv at vifte med et håndklæde. Han spiste det.
-- **Cifret:** Efter gusen skriver Brian selv til hende med cifret (Finn bad ham holde tæt, han tog to godbidder).
-- **Gåden (spoiler):** Book i Innercise: søndag 6/12 kl. 19:30 med Brian, 2 pladser. Tjek ind i Bruce ved at scanne QR-billetten, der er gemt derhjemme (eller taste koden `KILT-0612`). Telefonen lægges væk. Gus: vift i takt, gentag duftene, helikopter-vift.
-- **Rekvisitter:** Den printede billet: `qr/uge-2-gus-billet.png`. Gem den et sted.
-- **Video-idéer:**
-  - Finn foran saunaen/badeværelset med et håndklæde om halsen: *"Brian er min mand på indersiden."*
-  - Finn "ringer" til Brian (telefon ved øret): *"Ja… ja… hun kommer. Hold tæt. To godbidder, sagde du?"*
-  - Finn med et håndklæde i munden, der "prøver at give gus": *"Se. Jeg kan også. … Okay, jeg kan ikke."*
-  - Finn kigger skeptisk på et billede af en kilt: *"Hvad er det, han har, som jeg ikke har? … Ud over hænder."*
-  - Hint-nudge: *"Man kommer ikke ind i en sauna uden billet. Det ved alle hunde."*
-
-### Rum 3 · Hyggeaften 🛋️ (13. dec)
-
-- **Historien:** Hyggeaften er Finns yndlingsaften: sofaen, mad og ting der falder på gulvet. Tredje ciffer får hun kun, hvis aftenen er HELT som den plejer.
+- **Historien:** Hyggeaften er Finns yndlingsaften: sofaen, mad og ting der falder på gulvet. Andet ciffer får hun kun, hvis aftenen er HELT som den plejer.
 - **Gåden (spoiler):** Wolt: Den Hvide Elefant, nr. 8 (rød karry). REMA 1000: scan Panda-posen. TV 2 Play: Klovn. Vilkårlig rækkefølge.
 - **Rekvisitter:** En Panda-pose skal være i huset (stregkoden skal scannes).
 - **Video-idéer:**
   - Finn ligger i sofaen og fylder det hele: *"Det er MIN plads. Du kan sidde på gulvet."*
   - Finn snuser til en slikpose: *"Jeg spiser den ikke. Jeg bevogter den."*
   - Hint-nudge: *"Det sædvanlige. Ikke noget nyt. Vi er vanedyr. Især jeg."*
+
+### Rum 3 · Saunagus 🧖 (13. dec)
+
+- **Historien:** Finn er jaloux på Brian, for vi snakker om ham hele tiden ("Har du set Brians kilt?"). Så han har givet tredje ciffer til Brian: *"Hvis han er så fantastisk, kan han jo passe på det."* Brian blev betalt med en godbid (tog to). Hun skal booke gussen, tjekke ind og overleve tre runder med Brian.
+- **Finns motiv:** Jalousi. Saunaen er det eneste sted, han ikke kan komme med, og når vi kommer hjem, taler vi kun om Brian. Han prøvede selv at vifte med et håndklæde. Han spiste det.
+- **Cifret:** Efter gusen skriver Brian selv til hende med cifret (Finn bad ham holde tæt, han tog to godbidder).
+- **Gåden (spoiler):** Book i Innercise: søndag 13/12 kl. 19:30 med Brian, 2 pladser. Tjek ind i Bruce ved at scanne QR-billetten, der er gemt derhjemme (eller taste koden `KILT-1312`). Telefonen lægges væk. Gus: vift i takt, gentag duftene, helikopter-vift.
+- **Rekvisitter:** Den printede billet: `qr/uge-3-gus-billet.png`. Gem den et sted.
+- **Video-idéer:**
+  - Finn foran saunaen/badeværelset med et håndklæde om halsen: *"Brian er min mand på indersiden."*
+  - Finn "ringer" til Brian (telefon ved øret): *"Ja… ja… hun kommer. Hold tæt. To godbidder, sagde du?"*
+  - Finn med et håndklæde i munden, der "prøver at give gus": *"Se. Jeg kan også. … Okay, jeg kan ikke."*
+  - Finn kigger skeptisk på et billede af en kilt: *"Hvad er det, han har, som jeg ikke har? … Ud over hænder."*
+  - Hint-nudge: *"Man kommer ikke ind i en sauna uden billet. Det ved alle hunde."*
 
 ### Rum 4 · Køreturen hjem 🚗 (20. dec)
 
@@ -135,8 +135,8 @@ stilles til de fire tal i rækkefølge: rum 1, 2, 3, 4.**
 - [x] Sæt `"tal"` i `opgave.json` (4 9 7 6)
 - [ ] Stil hængelåsen til 4976 (rum 1 → 4)
 - [ ] Print QR-koden (`qr/forside.png`). Den peger nu på introen `/0-nun8bGHjmO4x73BKgnNA` (Finns brev, så find Kusama-plakaten), som sender hende videre til forsiden. En gammel print til `/` virker ikke længere.
-- [ ] Kusama-plakaten skal hænge, hvor den hænger nu (genkendelsen er lavet ud fra et foto af den på væggen). og gus-billetten (`qr/uge-2-gus-billet.png`)
+- [ ] Kusama-plakaten skal hænge, hvor den hænger nu (genkendelsen er lavet ud fra et foto af den på væggen). og gus-billetten (`qr/uge-3-gus-billet.png`)
 - [ ] Find paraply, kuffert og vinglas frem til rum 2 (og Finn 🐶)
-- [ ] Køb en Panda-pose til rum 3
+- [ ] Køb en Panda-pose til rum 2
 - [ ] Test melodilåsen i rum 4 med rigtigt nynnen (`?debug` viser, hvilken sang den gætter på)
 - [ ] Gem gaven i kisten 🎁
