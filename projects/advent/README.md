@@ -151,7 +151,7 @@ Læg en `opgave.json` i uge-mappen. Flowet er så:
    (`advent:<uge>:ciffer-læst`). I tråden kommer Finns nye besked med
    `løst`-teksten og så cifret, klippet ud i
    store bogstaver som hans collage ("Ciffer 2 af 4"). Ugens første beskeder
-   står allerede over den i tråden. Uge 2 får telefonen tilbage fra skabet efter
+   står allerede over den i tråden. Uge 3 får telefonen tilbage fra skabet efter
    gusen, og uge 4 (bilen) får den, når melodilåsen er låst op: vi er hjemme.
    Telefonen husker, at ugen er løst, og næste gang åbner den direkte på tråden
    med cifret, så svaret altid kan vises frem. "Stryg op" viser hjemmeskærmen
@@ -162,7 +162,7 @@ Læg en `opgave.json` i uge-mappen. Flowet er så:
 - `type`: hvilken gåde (se nedenfor).
 - `tal`: det tal, der låses op.
 - `løst`: Finns besked lige før cifret (eller teksten under tallet). En liste giver flere beskeder.
-- `løstFra` (valgfri): `{ "navn": "Brian", "avatar": "🧖‍♂️" }`: en anden sender cifret i sin egen tråd (uge 2: Brian efter gusen).
+- `løstFra` (valgfri): `{ "navn": "Brian", "avatar": "🧖‍♂️" }`: en anden sender cifret i sin egen tråd (uge 3: Brian efter gusen).
 - `overskrift` / `tekst` (valgfri): vises over gåden. Udelad dem for ikke at
   afsløre noget.
 - `kode` (valgfri): reservekoden til ugen. Under gåden står så "🔑 Løs med kode",
@@ -171,7 +171,7 @@ Læg en `opgave.json` i uge-mappen. Flowet er så:
   på en uge, hun allerede havde løst. Store/små bogstaver, mellemrum og tegn
   er ligegyldige. En liste giver flere gyldige koder. Koderne ligger i
   `opgave.json`, som er offentlig ligesom `tal`, så det er en reserve, ikke en lås.
-  Nu: uge 1 `CANNOLI`, uge 2 `EUKALYPTUS`, uge 3 `POPCORN`, uge 4 `GODBID`.
+  Nu: uge 1 `CANNOLI`, uge 2 `POPCORN`, uge 3 `EUKALYPTUS`, uge 4 `GODBID`.
 - Der er ingen hint-knap. Hints får hun ved at spørge Frederik i virkeligheden.
 - Står der tekst i `brev.txt` under overskriften, er det Finns beskeder, som vises før gåden.
 
@@ -220,7 +220,7 @@ nummer og trykker "BESTIL".
 når svaret er rigtigt. `næsten` giver en venligere besked ved bestemte forkerte
 svar.
 
-**`trin`**: flere små gåder efter hinanden med et fælles tema (uge 3:
+**`trin`**: flere små gåder efter hinanden med et fælles tema (uge 2:
 hyggeaften). Hvert trin skal løses før det næste vises; telefonen husker, hvor
 langt hun er nået. Tallet kommer, når sidste trin er klaret.
 
@@ -232,11 +232,11 @@ langt hun er nået. Tallet kommer, når sidste trin er klaret.
 ] }
 ```
 
-Med `"visning": "telefon"` (uge 1: Sicilien, uge 3: hyggeaften) vises trinene
+Med `"visning": "telefon"` (uge 1: Sicilien, uge 2: hyggeaften) vises trinene
 som apps på hendes iPhone og kan løses i vilkårlig rækkefølge. Det er den samme
 telefon hver uge (`PHONE_APPS` i `trin.js`): ugens apps har et rødt badge, de
 andre siger bare `nej` ("Ikke nu – vi er på ferie 🍋").
-Uge 2 (saunagus) bruger den også: `"efter": "innercise"` på check-in (appen Bruce) holder
+Uge 3 (saunagus) bruger den også: `"efter": "innercise"` på check-in (appen Bruce) holder
 den lukket ("Du skal booke først 😉") til der er booket, og `"udenfor": true`
 på gussen gør, at telefonen lægges væk (`væk`-teksten), når alle apps er klaret,
 og gussen så kommer bagefter i det normale kort.
@@ -247,9 +247,11 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
 `klaret` på et trin er teksten, der vises når det er løst. Trin-typerne:
 
 - `wolt` (`site/wolt.js`): madbestilling. `besked` vises øverst; hver restaurant
-  har `retter`. Den rigtige ret har `"rigtig": true` (kurven må kun indeholde
-  den, gerne flere styk). `nej` på en restaurant eller ret er beskeden, hvis den
-  bestilles i stedet.
+  har `retter`. De rigtige retter har `"rigtig": true`: kurven skal have dem
+  alle (gerne flere styk af hver) og intet andet (uge 2: rød og grøn karry).
+  `nej` på en restaurant eller ret er beskeden, hvis den bestilles i stedet.
+  `mangler`, `forkert` og `forMeget` (valgfri) er beskederne, når kun nogle af
+  de rigtige retter er med, ingen af dem, eller de rigtige plus noget andet.
 - `tv` (`site/tv.js`): "hvad skal vi se?". `krav` er listen af krav, `serier`
   har `genre`, `min`, `land`, `set`, `emoji`, `farve` (to farver) og `nej`.
   Præcis én serie skal opfylde alle krav og have `"rigtig": true`. `afspil` er
@@ -296,9 +298,9 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
   1). `besked` (sedlen øverst), `mål` (`dag`, `mester`, `efter` = tidligst
   time, `personer`), `dage`, `hold` (`dag`, `tid`, `titel`, `mester`, `ledige`,
   `tekst`; `nej` overstyrer svaret) og `billet` (teksten efter booking).
-- `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 2: billetten).
+- `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 3: billetten).
   `kode` er teksten i QR-koden, `hemmelig` er koden, der kan tastes i stedet.
-  Billetten til print ligger i `qr/uge-2-gus-billet.png` (og `.svg`).
+  Billetten til print ligger i `qr/uge-3-gus-billet.png` (og `.svg`).
 - `gus` (`site/gus.js`): lille tegnefilm i saunaen med gusmester Brian, tre
   runder med kold dukkert imellem, hver sværere: `rytme` (tryk VIFT! i takt;
   `slag`, `takt` i ms), `duft` (gentag rækkefølgen af dufte; `fra`/`til` antal)

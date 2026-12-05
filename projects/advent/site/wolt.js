@@ -9,8 +9,11 @@
 //                     { "nr": "13", "navn": "Cremet rød karry", "pris": 139, "nej": "Næsten…" } ] },
 //       { "navn": "…", "nej": "Forkert sted 😉", "retter": [ … ] } ] }
 //
-// The order is right when the basket only holds dishes marked "rigtig" (any
-// amount). "nej" on a restaurant or dish is shown when that is ordered instead.
+// The order is right when the basket holds every dish marked "rigtig" at that
+// restaurant (any amount of each) and nothing else. "nej" on a restaurant or
+// dish is shown when that is ordered instead. Optional texts for the other
+// wrong orders: "mangler" (only some of the right dishes), "forkert" (no right
+// dish) and "forMeget" (the right dishes plus something else).
 
 import { h, button, shake } from "/felles.js";
 import { kr, beep } from "/trin.js";
@@ -18,6 +21,7 @@ import { kr, beep } from "/trin.js";
 const WRONG_PLACE = "Hmm… er det nu derfra, vi plejer at bestille? 🤔";
 const WRONG_DISH = "Det er vist ikke det sædvanlige 🤔";
 const TOO_MUCH = "Kun det sædvanlige, tak 😄";
+const MISSING = "Mangler der ikke noget? 🤔";
 
 export default function wolt(cfg, { done }) {
   const restaurants = cfg.restauranter ?? [];
@@ -163,10 +167,11 @@ export default function wolt(cfg, { done }) {
   /** null when the order is right, otherwise what to say. */
   function verdict(r) {
     const dishes = [...cart.keys()];
-    if (!(r.retter ?? []).some((d) => d.rigtig)) return dishes.find((d) => d.nej)?.nej ?? r.nej ?? WRONG_PLACE;
-    if (dishes.every((d) => d.rigtig)) return null;
-    if (dishes.some((d) => d.rigtig)) return TOO_MUCH;
-    return dishes.find((d) => d.nej)?.nej ?? WRONG_DISH;
+    const wanted = (r.retter ?? []).filter((d) => d.rigtig);
+    if (!wanted.length) return dishes.find((d) => d.nej)?.nej ?? r.nej ?? WRONG_PLACE;
+    if (dishes.every((d) => d.rigtig)) return wanted.every((d) => cart.has(d)) ? null : cfg.mangler ?? MISSING;
+    if (dishes.some((d) => d.rigtig)) return cfg.forMeget ?? TOO_MUCH;
+    return dishes.find((d) => d.nej)?.nej ?? cfg.forkert ?? WRONG_DISH;
   }
 
   // ---- order tracking, then done
@@ -176,7 +181,9 @@ export default function wolt(cfg, { done }) {
     navigator.vibrate?.([30, 40, 30]);
     const map = h("div", "wolt-map");
     map.append(h("span", "wolt-map-from", r.emoji ?? "🍽️"), h("span", "wolt-map-road"), h("span", "wolt-map-bike", "🛵"), h("span", "wolt-map-home", "🏠"));
-    const dishName = [...cart.keys()][0]?.navn ?? "maden";
+    // "rød karry i kokosmælk og grøn karry i kokosmælk" (all dishes, in menu order)
+    const names = [...cart.keys()].map((d) => d.navn);
+    const dishName = names.length ? [names.slice(0, -1).join(", "), names.at(-1)].filter(Boolean).join(" og ") : "maden";
     const steps = [
       "Bestillingen er sendt",
       `${r.navn} har modtaget din bestilling`,
