@@ -82,7 +82,7 @@ stilles til de fire tal i rækkefølge: rum 1, 2, 3, 4.**
 ### Rum 2 · Hyggeaften 🛋️ (6. dec)
 
 - **Historien:** Hyggeaften er Finns yndlingsaften: sofaen, mad og ting der falder på gulvet. Andet ciffer får hun kun, hvis aftenen er HELT som den plejer.
-- **Gåden (spoiler):** Wolt: Den Hvide Elefant, nr. 8 (rød karry). REMA 1000: scan Panda-posen. TV 2 Play: Klovn. Vilkårlig rækkefølge.
+- **Gåden (spoiler):** Wolt: "Bestil fra der, hvor man kan se dem arbejde": Den Hvide Elefant, nr. 8 og 9 (rød og grøn karry i kokosmælk, vores sidste ordre). REMA 1000: scan Panda-posen. TV 2 Play: De sjældne danskere (Frederiks yndlingsserie). Vilkårlig rækkefølge.
 - **Rekvisitter:** En Panda-pose skal være i huset (stregkoden skal scannes).
 - **Video-idéer:**
   - Finn ligger i sofaen og fylder det hele: *"Det er MIN plads. Du kan sidde på gulvet."*

@@ -13,7 +13,10 @@
       "ikon": "🍛",
       "klaret": "Maden er bestilt!",
       "fra": "💬",
-      "besked": "Bestil det sædvanlige 😉\nDu ved – stedet hvor man kan kigge kokkene over skulderen.",
+      "besked": "Bestil fra der, hvor man kan se dem arbejde.",
+      "mangler": "Det er kun halvdelen af vores sidste ordre 😉",
+      "forkert": "Det var ikke det, vi bestilte sidst 🤔",
+      "forMeget": "Kun det, vi bestilte sidst, tak 😄",
       "restauranter": [
         {
           "navn": "Wokshop",
@@ -47,7 +50,8 @@
               "nr": "4",
               "navn": "Green curry chicken",
               "tekst": "Kylling i grøn karry 🌶️🌶️",
-              "pris": 179
+              "pris": 179,
+              "nej": "Rigtig ret… forkert sted 😉"
             },
             {
               "nr": "5",
@@ -231,7 +235,7 @@
               "navn": "Grøn karry i kokosmælk",
               "tekst": "Bambusskud, thai-aubergine, snørebønner og thai-basilikum",
               "pris": 139,
-              "nej": "Forkert farve 😄"
+              "rigtig": true
             },
             {
               "nr": "10",
@@ -423,20 +427,8 @@
       "spørgsmål": "Hvad skal vi se i aften?",
       "krav": [
         {
-          "hvem": "Mig",
-          "tekst": "Noget vi har set færdigt – så går vi ikke glip af noget, når vi falder i søvn 😴"
-        },
-        {
-          "hvem": "Dig",
-          "tekst": "Ikke mere dating-reality – det har vi set nok af 🙈"
-        },
-        {
-          "hvem": "Mig",
-          "tekst": "Max en halv time ⏱️"
-        },
-        {
-          "hvem": "Begge",
-          "tekst": "Noget vi kan grine af 😂"
+          "hvem": "Frederik",
+          "tekst": "Min yndlingsserie. Du ved godt hvilken 😌"
         }
       ],
       "serier": [
@@ -446,7 +438,7 @@
           "min": 45,
           "set": false,
           "billede": "tv-nybyggerne.jpg",
-          "nej": "Den har vi ikke set – vi falder i søvn midt i første afsnit 😴"
+          "nej": "Fin – men det er ikke Frederiks yndlingsserie 🔨"
         },
         {
           "titel": "Simon siger",
@@ -454,7 +446,7 @@
           "min": 60,
           "set": false,
           "billede": "tv-simon-siger.jpg",
-          "nej": "Ny serie? Så går vi glip af det hele, når vi falder i søvn 😴"
+          "nej": "Frederik rynker på næsen. Ikke hans yndlingsserie 🎤"
         },
         {
           "titel": "100 knive",
@@ -462,7 +454,7 @@
           "min": 60,
           "set": "lidt",
           "billede": "tv-100-knive.jpg",
-          "nej": "Vi har kun set lidt… den når vi aldrig at se færdig 🔪"
+          "nej": "Ikke hans yndlingsserie. Prøv igen 🔪"
         },
         {
           "titel": "Bachelor",
@@ -470,7 +462,7 @@
           "min": 60,
           "set": true,
           "billede": "tv-bachelor.jpg",
-          "nej": "Mere dating-reality? Nej tak 🌹"
+          "nej": "Frederiks yndlingsserie? Det tror jeg ikke 🌹"
         },
         {
           "titel": "Bachelorette",
@@ -486,7 +478,7 @@
           "min": 45,
           "set": true,
           "billede": "tv-jomfruernes-oe.jpg",
-          "nej": "Ikke mere dating-reality 🙈"
+          "nej": "Det er IKKE Frederiks yndlingsserie 🙈"
         },
         {
           "titel": "Klovn",
@@ -494,7 +486,7 @@
           "min": 25,
           "set": true,
           "billede": "tv-klovn.jpg",
-          "rigtig": true
+          "nej": "Klovn er god – men det er ikke hans yndlingsserie 😄"
         },
         {
           "titel": "De sjældne danskere",
@@ -502,7 +494,7 @@
           "min": 45,
           "set": true,
           "billede": "tv-de-sjaeldne-danskere.jpg",
-          "nej": "Fin – men i aften skal vi grine 😂"
+          "rigtig": true
         },
         {
           "titel": "Badehotellet",
@@ -510,7 +502,7 @@
           "min": 44,
           "set": false,
           "billede": "tv-badehotellet.jpg",
-          "nej": "Den har vi ikke set – det kræver, at vi er vågne 😴"
+          "nej": "Næ. Hans yndlingsserie foregår ikke på et hotel 🏨"
         },
         {
           "titel": "Sommerdahl",
@@ -518,7 +510,7 @@
           "min": 45,
           "set": false,
           "billede": "tv-sommerdahl.jpg",
-          "nej": "Ikke set, og så skal vi følge med i plottet 🕵️"
+          "nej": "Ikke hans yndlingsserie 🕵️"
         },
         {
           "titel": "Anna Pihl",
@@ -526,7 +518,7 @@
           "min": 45,
           "set": true,
           "billede": "tv-anna-pihl.jpg",
-          "nej": "Klassiker – men i aften skal vi grine 😂"
+          "nej": "Klassiker – men ikke Frederiks yndlingsserie 🚓"
         },
         {
           "titel": "Kærlighed hvor kragerne vender",
@@ -534,10 +526,10 @@
           "min": 45,
           "set": true,
           "billede": "tv-kaerlighed-hvor-kragerne-vender.jpg",
-          "nej": "Bønder og dating? Ikke i aften 🚜"
+          "nej": "Bønder og dating? Ikke Frederiks yndlingsserie 🚜"
         }
       ],
-      "afspil": "Klovn. Igen. Som altid 😄\n…og så faldt vi i søvn efter ti minutter 😴"
+      "afspil": "De sjældne danskere. Frederiks yndlingsserie 🥹\n…og så faldt vi i søvn efter ti minutter 😴"
     }
   ]
 }

@@ -247,9 +247,11 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
 `klaret` på et trin er teksten, der vises når det er løst. Trin-typerne:
 
 - `wolt` (`site/wolt.js`): madbestilling. `besked` vises øverst; hver restaurant
-  har `retter`. Den rigtige ret har `"rigtig": true` (kurven må kun indeholde
-  den, gerne flere styk). `nej` på en restaurant eller ret er beskeden, hvis den
-  bestilles i stedet.
+  har `retter`. De rigtige retter har `"rigtig": true`: kurven skal have dem
+  alle (gerne flere styk af hver) og intet andet (uge 2: rød og grøn karry).
+  `nej` på en restaurant eller ret er beskeden, hvis den bestilles i stedet.
+  `mangler`, `forkert` og `forMeget` (valgfri) er beskederne, når kun nogle af
+  de rigtige retter er med, ingen af dem, eller de rigtige plus noget andet.
 - `tv` (`site/tv.js`): "hvad skal vi se?". `krav` er listen af krav, `serier`
   har `genre`, `min`, `land`, `set`, `emoji`, `farve` (to farver) og `nej`.
   Præcis én serie skal opfylde alle krav og have `"rigtig": true`. `afspil` er
