@@ -10,7 +10,7 @@
 // found from here.
 
 import { smsPhone } from "/sms.js";
-import { DEBUG, link } from "/felles.js";
+import { DEBUG, link, shake } from "/felles.js";
 import { cutout, ransomNote } from "/brev.js";
 import { portalSound } from "/lyd.js";
 
@@ -532,7 +532,7 @@ function showWeek(data) {
   stage.append(letterStep);
 
   // Under the puzzle: once solved, "start over". Finn's texts are in Beskeder on the phone. (No hint button: hints are asked for in real life.)
-  let task = null, actions = null, replay = null;
+  let task = null, actions = null, replay = null, unlock = null;
   const ready = buildTask(data).catch((e) => (console.error(e), null)).then((t) => {
     task = t;
     if (!task) return;
@@ -546,7 +546,9 @@ function showWeek(data) {
       inPhone ? showTask() : showLetter(true);
     });
     actions.append(replay);
-    task.onSolved(() => { replay.hidden = false; });
+    unlock = codeUnlock(data.opgave?.kode, () => task.solve());
+    if (unlock) actions.append(unlock.button, unlock.form);
+    task.onSolved(() => { replay.hidden = false; unlock?.hide(); });
     task.el.hidden = true;
     actions.hidden = true;
     stage.append(task.el, actions);
@@ -577,6 +579,8 @@ function showWeek(data) {
     task.el.classList.add("in");
     actions.hidden = false;
     replay.hidden = !task.isSolved() && !DEBUG; // in debug: always possible to start over
+    if (task.isSolved()) unlock?.hide();
+    else unlock?.show();
     task.activate();
     scrollTo(task.el);
   }
@@ -585,6 +589,54 @@ function showWeek(data) {
   if (!sms || inPhone) showTask();
   else if (solvedBefore) ready.then(() => (task ? showTask() : showLetter(false)));
   else showLetter(true);
+}
+
+/**
+ * "Løs med kode": a spare way to unlock a week (opgave.json "kode"), e.g. after
+ * "Start forfra" on a week she had already solved. The right code solves the
+ * puzzle as if she had done it, digit and all. Case, spaces and punctuation
+ * don't matter. Returns null for a week without a code.
+ */
+function codeUnlock(kode, onUnlock) {
+  const norm = (s) => String(s ?? "").toLocaleLowerCase("da").replace(/[^\p{L}\p{N}]/gu, "");
+  const codes = [].concat(kode ?? []).map(norm).filter(Boolean);
+  if (!codes.length) return null;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-ghost";
+  button.textContent = "🔑  Løs med kode";
+  const form = document.createElement("form");
+  form.className = "manual code-unlock";
+  form.hidden = true;
+  const input = document.createElement("input");
+  Object.assign(input, { autocomplete: "off", spellcheck: false, placeholder: "Koden fra Frederik" });
+  input.setAttribute("aria-label", "Kode");
+  input.setAttribute("autocapitalize", "characters");
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.className = "btn btn-small";
+  submit.textContent = "Lås op";
+  const msg = document.createElement("p");
+  msg.className = "manual-msg";
+  form.append(input, submit, msg);
+  button.addEventListener("click", () => {
+    button.hidden = true;
+    form.hidden = false;
+    input.focus();
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (codes.includes(norm(input.value))) return onUnlock();
+    msg.textContent = "Den kode passer ikke 🤔";
+    shake(form);
+  });
+  const reset = () => { input.value = ""; msg.textContent = ""; form.hidden = true; };
+  return {
+    button,
+    form,
+    show: () => { reset(); button.hidden = false; },
+    hide: () => { reset(); button.hidden = true; },
+  };
 }
 
 /**

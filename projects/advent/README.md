@@ -165,6 +165,13 @@ Læg en `opgave.json` i uge-mappen. Flowet er så:
 - `løstFra` (valgfri): `{ "navn": "Brian", "avatar": "🧖‍♂️" }`: en anden sender cifret i sin egen tråd (uge 2: Brian efter gusen).
 - `overskrift` / `tekst` (valgfri): vises over gåden. Udelad dem for ikke at
   afsløre noget.
+- `kode` (valgfri): reservekoden til ugen. Under gåden står så "🔑 Løs med kode",
+  og den rigtige kode løser ugen, som havde hun klaret den selv: alle apps
+  bliver krydset af, og cifret kommer. Til hvis hun har trykket "Start forfra"
+  på en uge, hun allerede havde løst. Store/små bogstaver, mellemrum og tegn
+  er ligegyldige. En liste giver flere gyldige koder. Koderne ligger i
+  `opgave.json`, som er offentlig ligesom `tal`, så det er en reserve, ikke en lås.
+  Nu: uge 1 `CANNOLI`, uge 2 `EUKALYPTUS`, uge 3 `POPCORN`, uge 4 `GODBID`.
 - Der er ingen hint-knap. Hints får hun ved at spørge Frederik i virkeligheden.
 - Står der tekst i `brev.txt` under overskriften, er det Finns beskeder, som vises før gåden.
 

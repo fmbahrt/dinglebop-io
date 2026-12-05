@@ -389,6 +389,16 @@ export async function trinOpgave(opgave, ctx) {
   });
   /** Finn's texts again, on the same phone (false if that phone isn't on screen). */
   task.showMessages = () => phoneMessages?.() ?? false;
+  // Unlocked with the week's code: every step counts as done, and the digit
+  // arrives on a phone with all apps ticked off (not on the half-done one).
+  const shellSolve = task.solve;
+  task.solve = () => {
+    if (task.isSolved()) return;
+    livePhone = null;
+    progress.set(steps.length);
+    solvedApps.set(steps.map((s, i) => i));
+    shellSolve();
+  };
   return task;
 }
 
