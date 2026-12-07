@@ -236,8 +236,10 @@ Med `"visning": "telefon"` (uge 1: Sicilien, uge 2: hyggeaften) vises trinene
 som apps på hendes iPhone og kan løses i vilkårlig rækkefølge. Det er den samme
 telefon hver uge (`PHONE_APPS` i `trin.js`): ugens apps har et rødt badge, de
 andre siger bare `nej` ("Ikke nu – vi er på ferie 🍋").
-Uge 3 (saunagus) bruger den også: `"efter": "innercise"` på check-in (appen Bruce) holder
-den lukket ("Du skal booke først 😉") til der er booket, og `"udenfor": true`
+Uge 3 (saunagus) bruger den også: holdet er fuldt, så Innercise sætter dem på
+ventelisten. 2 sekunder efter skriver Brian (trinnet `samtale`, `"efter": "innercise"`)
+med en gåde, hun svarer på i Beskeder. Check-in (appen Bruce) har `"efter": "samtale"`
+og er lukket (`låst`: "I står ikke på holdet endnu 🕐"), til gåden er løst, og `"udenfor": true`
 på gussen gør, at telefonen lægges væk (`væk`-teksten), når alle apps er klaret,
 og gussen så kommer bagefter i det normale kort.
 
@@ -297,7 +299,18 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
 - `innercise` (`site/innercise.js`): book den rigtige gus i en booking-app (uge
   1). `besked` (sedlen øverst), `mål` (`dag`, `mester`, `efter` = tidligst
   time, `personer`), `dage`, `hold` (`dag`, `tid`, `titel`, `mester`, `ledige`,
-  `tekst`; `nej` overstyrer svaret) og `billet` (teksten efter booking).
+  `tekst`, `venteliste` = antal i kø; `nej` overstyrer svaret) og `billet` (teksten efter booking).
+  Med `mål.venteliste: true` skal det rigtige hold være fuldt (`ledige: 0`): så
+  kommer hun på ventelisten (teksten `venteliste`) i stedet for at få en billet.
+- `samtale` (`site/samtale.js`): en SMS-samtale i Beskeder, hvor hun skal svare
+  (uge 3: Brian, KILT og ISBAD). Den er ikke en app, men åbnes fra Beskeder i docken, og
+  med `efter` kommer en notifikation `forsinkelse` sekunder (standard 2) efter det
+  trin. `fra`, `avatar`, `beskeder` (hans beskeder, gåden sidst), `svar` (godkendte
+  svar), `næsten` (`{ "skørt": "Det er IKKE et skørt 😤" }`: svar, der indeholder
+  ordet), `forkert` (på skift) og `rigtig` (hans svar, når hun har ret). `næste`
+  er en liste af flere gåder med de samme felter, som kommer i samme tråd; trinnet
+  er klaret efter den sidste. Store/små bogstaver, mellemrum, tegn og emoji tæller
+  ikke. Hvor langt hun er nået, gemmes, så tråden er der igen, når hun åbner den.
 - `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 3: billetten).
   `kode` er teksten i QR-koden, `hemmelig` er koden, der kan tastes i stedet.
   Billetten til print ligger i `qr/uge-3-gus-billet.png` (og `.svg`).

@@ -1664,6 +1664,7 @@ h1 {
 .inn-ticket-head { color: #8fd19e; font-weight: 700; }
 .inn-ticket-title { margin: .2rem 0; font-size: 1.25rem; }
 .inn-ticket-meta { color: var(--muted); font-size: .85rem; }
+.inn-ticket.waiting .inn-ticket-head { color: #f2c46d; }
 .inn-done-text { margin: .3rem 1rem 0; }
 /* shared with the QR check-in step */
 .inn-top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.1rem 1rem .5rem; }
@@ -2553,3 +2554,19 @@ html.intro-camera, html.intro-camera body { height: 100%; overflow: hidden; }
 .intro-reread[hidden] { display: none; }
 .intro-reread-layer { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: calc(env(safe-area-inset-top) + 1.2rem) 1rem calc(env(safe-area-inset-bottom) + 1.5rem); overflow-y: auto; background: rgba(5, 10, 20, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: rise .4s ease both; }
 .intro-reread-layer .intro-paper { width: min(100%, 22rem); margin: 0; }
+
+/* ---------- "samtale": a conversation in Beskeder she answers (samtale.js) ---------- */
+.iph-screen.in-app[data-app="samtale"] { background: #fff; }
+.iph-screen.in-app[data-app="samtale"] .iph-status { color: #000; text-shadow: none; }
+.iph-view > .samtale { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; background: #fff; color: #000; }
+.samtale-thread { display: flex; flex: 1; flex-direction: column; min-height: 0; background: #fff; color: #000; }
+.samtale .sms-list { padding-bottom: 1rem; }
+.sms-bubble.me { align-self: flex-end; background: #0b84ff; color: #fff; }
+.sms-bubble.me.pop { transform-origin: 100% 100%; }
+.samtale-leveret { align-self: flex-end !important; margin: 0 .4rem .2rem 0 !important; }
+.samtale-input { padding-bottom: .9rem; }
+.samtale-field { min-width: 0; color: #000; background: #fff; font: inherit; font-size: 16px; outline: none; }
+.samtale-field::placeholder { color: #c7c7cc; }
+.samtale-send { display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; padding: 0; border: 0; border-radius: 50%; background: #0b84ff; color: #fff; cursor: pointer; transition: background .15s, transform .15s; }
+.samtale-send:disabled { background: #c7c7cc; cursor: default; }
+.samtale-send:not(:disabled):active { transform: scale(.9); }

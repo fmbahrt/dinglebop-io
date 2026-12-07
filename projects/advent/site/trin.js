@@ -43,6 +43,7 @@ const STEPS = {
   innercise: () => import("/innercise.js"),
   qr: () => import("/qrscan.js"),
   gus: () => import("/gus.js"),
+  samtale: () => import("/samtale.js"),
 };
 
 // Her phone: the same home screen every week.
@@ -63,7 +64,8 @@ export const PHONE_APPS = [
 export const PHONE_DOCK = [
   { navn: "Telefon", ikon: "📞", farve: "linear-gradient(#6ee36e, #24b324)" },
   { navn: "Safari", ikon: "🧭", farve: "#fff" },
-  { navn: "Beskeder", ikon: "💬", farve: "linear-gradient(#6ee36e, #24b324)" },
+  // A "samtale" step (a conversation she answers) lives in Beskeder.
+  { type: "samtale", navn: "Beskeder", ikon: "💬", farve: "linear-gradient(#6ee36e, #24b324)" },
   { navn: "Musik", ikon: "🎵", farve: "linear-gradient(#ff5e7a, #fa233b)" },
 ];
 
@@ -198,7 +200,7 @@ export async function trinOpgave(opgave, ctx) {
     const outside = steps.map((s, i) => i).filter((i) => steps[i].udenfor);
     const types = (a) => [a.type ?? []].flat();
     const stepOf = (a) => inPhone.find((i) => types(a).includes(steps[i].type)) ?? -1;
-    const extra = inPhone.filter((i) => !PHONE_APPS.some((a) => types(a).includes(steps[i].type)));
+    const extra = inPhone.filter((i) => ![...PHONE_APPS, ...PHONE_DOCK].some((a) => types(a).includes(steps[i].type)));
     const waiting = (i) => steps[i].efter && !inPhone.some((j) => steps[j].type === steps[i].efter && done.has(j));
     const badgeFor = (i) => (done.has(i) ? h("span", "iph-badge ok", "✓") : waiting(i) ? null : h("span", "iph-badge", "1"));
     const appBtn = [];
@@ -211,11 +213,35 @@ export async function trinOpgave(opgave, ctx) {
         }),
         ...extra.map((i) => (appBtn[i] = icon({ navn: steps[i].navn, ikon: steps[i].ikon ?? "📱", farve: "#555" }, () => openApp(i), badgeFor(i)))),
       );
-      // Beskeder opens Finn's thread again (when this week has one).
-      dock.replaceChildren(...PHONE_DOCK.map((a) => (a.navn === "Beskeder"
-        ? icon(a, () => (openMessages?.() || nope()), unread ? h("span", "iph-badge", "1") : null)
-        : icon(a, nope))));
+      // Beskeder opens a conversation she must answer (a "samtale" step that is
+      // open now), otherwise Finn's thread again (when this week has one).
+      dock.replaceChildren(...PHONE_DOCK.map((a) => {
+        const i = stepOf(a);
+        if (i >= 0 && !done.has(i) && !waiting(i)) return (appBtn[i] = icon(a, () => openApp(i), badgeFor(i)));
+        if (a.navn === "Beskeder") return icon(a, () => (openMessages?.() || nope()), unread ? h("span", "iph-badge", "1") : null);
+        return icon(a, nope);
+      }));
     };
+    /** A text arrives while she uses the phone: a banner over the screen; a tap opens step i. */
+    function textBanner(i) {
+      screen.querySelector(".iph-banner")?.remove();
+      const s = steps[i];
+      const note = button("", "sms-note iph-banner", () => {
+        note.remove();
+        if (mine !== gen) return;
+        if (open >= 0 && open !== i) goHome();
+        openApp(i);
+      });
+      const top = h("span", "sms-note-top");
+      top.append(h("span", "sms-note-app", "💬"), h("span", "sms-note-label", "BESKEDER"), h("span", "sms-note-when", "nu"));
+      const first = [].concat(s.beskeder ?? []).find((t) => t.length > 15) ?? s.beskeder?.[0] ?? "";
+      note.append(top, h("span", "sms-note-from", s.fra ?? s.navn ?? ""), h("span", "sms-note-text", first));
+      screen.append(note);
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.([60, 80, 60]);
+      beep(1568, 90);
+      setTimeout(() => beep(2093, 120), 120);
+      setTimeout(() => { note.classList.add("gone"); setTimeout(() => note.remove(), 450); }, 7000);
+    }
     const left = () => inPhone.filter((i) => !done.has(i)).length;
     const hint = h("p", "iph-hint");
     const drawHint = () => { hint.textContent = left() ? `${left()} ${left() === 1 ? "app venter" : "apps venter"} på dig` : "Alt er klaret ✨"; };
@@ -258,6 +284,12 @@ export async function trinOpgave(opgave, ctx) {
       say(steps[i].klaret ?? "Klaret! ✓");
       appBtn[i]?.classList.add("pop");
       if (!left()) setTimeout(() => mine === gen && putAway(), 1600);
+      // A conversation that waited for this step: he texts a couple of seconds later.
+      for (const j of inPhone) {
+        if (steps[j].type === "samtale" && steps[j].efter === steps[i].type && !done.has(j)) {
+          setTimeout(() => mine === gen && !done.has(j) && open !== j && textBanner(j), (steps[j].forsinkelse ?? 2) * 1000);
+        }
+      }
     }
 
     // All apps done: put the phone away, then the steps outside the phone.
@@ -384,7 +416,7 @@ export async function trinOpgave(opgave, ctx) {
       progress.clear();
       solvedApps.clear();
       // Steps may save their own progress under advent:<slug>:…
-      for (const k of ["kryds", "ordjagt", "ansigter", "ciffer-læst"]) store(`advent:${ctx.slug}:${k}`).clear();
+      for (const k of ["kryds", "ordjagt", "ansigter", "ciffer-læst", "samtale"]) store(`advent:${ctx.slug}:${k}`).clear();
     },
   });
   /** Finn's texts again, on the same phone (false if that phone isn't on screen). */

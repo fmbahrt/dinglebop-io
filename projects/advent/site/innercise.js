@@ -10,6 +10,11 @@
 //     "hold": [ { "dag": "Søn 29/11", "tid": "19:30", "titel": "Sydhavn - Is & ild", "mester": "Brian",
 //                 "ledige": 3, "tema": "Aromaterapi i sauna", "tekst": "Saunagus, åndedræt, dufte og isbad" }, … ],
 //     "billet": "Din billet med QR-kode er gemt et sted derhjemme 🔍" }
+//
+// With "mål": { …, "venteliste": true } the right class is full on purpose: she
+// gets on its waiting list ("Skriv på venteliste") and the step is done with a
+// waiting-list receipt instead of a ticket ("venteliste" = its text). Someone
+// (week 3: Brian, by text) gets them in from there.
 
 import { h, button, shake } from "/felles.js";
 import { beep } from "/trin.js";
@@ -175,9 +180,13 @@ export default function innercise(cfg, { done }) {
     if (s.mester !== goal.mester) return `Det er ikke ${goal.mester} 😉`;
     if (goal.dag && s.dag !== goal.dag) return "Forkert dag 📅";
     if (Number(s.tid.split(":")[0]) < goal.efter) return "Det er ikke aften endnu 🌅";
-    if (!s.ledige) return "Fuldt booket 😢 Find et andet hold";
-    if (people > s.ledige) return `Der er kun ${s.ledige} ledig plads 😬`;
-    if (people < goal.personer) return "Skal jeg ikke med? 🥲";
+    if (goal.venteliste) {
+      if (s.ledige) return "Det er ikke det hold, vi plejer 😉";
+    } else {
+      if (!s.ledige) return "Fuldt booket 😢 Find et andet hold";
+      if (people > s.ledige) return `Der er kun ${s.ledige} ledig plads 😬`;
+    }
+    if (people < goal.personer) return "Skal I ikke med begge to?";
     if (people > goal.personer) return `Vi er kun ${goal.personer} 😄`;
     return null;
   }
@@ -189,6 +198,20 @@ export default function innercise(cfg, { done }) {
     const p = parseDay(s.dag);
     const box = h("div", "inn-done");
     const ticket = h("div", "inn-ticket");
+    if (!s.ledige) {
+      // On the waiting list: no ticket yet, just their place in the queue.
+      ticket.classList.add("waiting");
+      ticket.append(
+        h("p", "inn-ticket-head", "🕐 I er på ventelisten"),
+        h("p", "inn-ticket-title", s.titel ?? "Saunagus og isbad"),
+        h("p", "inn-ticket-meta", `${p.long} · ${s.tid}–${addMin(s.tid, minutes)}`),
+        h("p", "inn-ticket-meta", `${s.mester} · ${people} pladser · nr. ${(s.venteliste ?? 0) + 1} på ventelisten`),
+      );
+      box.append(ticket, h("p", "inn-done-text", cfg.venteliste ?? "Vi giver besked, hvis der bliver plads 🤞"), button("OK", "inn-book", done));
+      go(box);
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     ticket.append(
       h("p", "inn-ticket-head", "✓ Du er booket!"),
       h("p", "inn-ticket-title", s.titel ?? "Saunagus og isbad"),

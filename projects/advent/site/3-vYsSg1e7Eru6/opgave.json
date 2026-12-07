@@ -8,7 +8,7 @@
   "kode": "EUKALYPTUS",
   "løstFra": { "navn": "Brian", "avatar": "🧖‍♂️" },
   "løst": [
-    "Hej Anne! Brian her. Gusmesteren 🧖‍♂️",
+    "Hej igen, Anne 🧖‍♂️",
     "Godt viftet i aften. Finn bad mig holde tæt. Han betalte mig en godbid. Jeg tog to 😏",
     "Men du overlevede tre runder med Disturbed og tobaksolie, så du har fortjent det. Her er hans ciffer:"
   ],
@@ -17,14 +17,16 @@
       "type": "innercise",
       "navn": "Book",
       "ikon": "🗓️",
-      "klaret": "Gussen er booket!",
+      "klaret": "I er på ventelisten 🕐",
       "besked": "Book os på Brians aftengus søndag d. 13/12 efter kl. 18 – I er 2 😉",
       "mål": {
         "dag": "Søn 13/12",
         "mester": "Brian",
         "efter": 18,
-        "personer": 2
+        "personer": 2,
+        "venteliste": true
       },
+      "venteliste": "Fuldt booket… men I står på ventelisten. Vi giver besked, hvis der bliver plads 🤞",
       "dage": [
         "Man 7/12",
         "Tir 8/12",
@@ -150,19 +152,21 @@
           "tid": "19:30",
           "titel": "Sydhavn - Is & ild",
           "mester": "Brian",
-          "ledige": 3,
+          "ledige": 0,
           "tema": "Is & ild",
-          "tekst": "Eukalyptus, tobaksolie og iskold afslutning"
+          "tekst": "Eukalyptus, tobaksolie og iskold afslutning",
+          "venteliste": 7
         },
         {
           "dag": "Søn 13/12",
           "tid": "21:00",
           "titel": "Sydhavn - Midnatsgus",
-          "mester": "Brian",
+          "mester": "Birgitte",
           "ledige": 0,
           "tema": "Midnatsgus",
           "tekst": "Stearinlys og stille gus",
-          "venteliste": 9
+          "venteliste": 9,
+          "nej": "Midnatsgus? Så falder vi i søvn i saunaen 😴"
         }
       ],
       "billet": "Din billet med QR-kode er gemt et sted derhjemme 🔍 Find den, og tjek ind.",
@@ -171,17 +175,79 @@
       "varighed": 75
     },
     {
+      "type": "samtale",
+      "navn": "Brian",
+      "fra": "Brian",
+      "avatar": "🧖‍♂️",
+      "efter": "innercise",
+      "forsinkelse": 2,
+      "klaret": "I er rykket ind fra ventelisten! 🔥",
+      "beskeder": [
+        "Hej Anne 🧖‍♂️ Brian her.",
+        "Jeg kan se, I står på MIN venteliste til Is & ild på søndag. Nr. 8 😬",
+        "Men jeg kan godt rykke jer ind… hvis du kan svare på en lille gåde 😏",
+        "Kun de modige tør kigge op under den 😏\nIngenting under. Gemmer på en hemmelighed 🤫\nLidt for lille, siger De. Lige tilpas, siger jeg.\nTernet. Altid ternet.",
+        "Hvad er det? Svar mig her 👇"
+      ],
+      "svar": ["kilt", "en kilt", "brians kilt", "din kilt"],
+      "næsten": {
+        "skørt": "Det er IKKE et skørt 😤 Prøv igen.",
+        "nederdel": "Det er IKKE en nederdel 😤 Prøv igen.",
+        "håndklæde": "Varmt… men nej. Det er det, jeg har på i stedet for håndklædet 😏",
+        "undertøj": "Det har jeg netop IKKE på 😳",
+        "underbukser": "Det har jeg netop IKKE på 😳",
+        "trusser": "Det har jeg netop IKKE på 😳",
+        "brian": "Ja, mig 😏 Men hvad har jeg på?"
+      },
+      "forkert": [
+        "Nej 😏 Kig lidt nærmere. Især på starten af hver linje.",
+        "Haha nej. Det er varmt herinde, tænk dig om 🔥",
+        "Forkert. Spørg Frederik, han har set den 😳"
+      ],
+      "rigtig": [
+        "KILT 😏 Og hvordan ved du lige, at der ingenting er under? 🤨",
+        "Det spørger jeg Frederik om på søndag.",
+        "Men ventelisten er lang, Anne. Én gåde mere, så er I inde 😏"
+      ],
+      "næste": [
+        {
+          "beskeder": [
+            "Iskold, men alle vil i mig efter gusen.\nSkriger gør de fleste, når de kommer ned i mig.\nBrian hopper i mig uden kilt 😏\nAlt skrumper i mig. ALT 🥶\nDu kommer op som et nyt menneske.",
+            "Hvad er jeg? 👇"
+          ],
+          "svar": ["isbad", "et isbad", "isbadet", "isbade", "isbadning"],
+          "næsten": {
+            "hav": "Tæt på 🌊 Men hos Innercise hedder det noget andet.",
+            "vinterbad": "Næsten! Men hos Innercise hedder det noget andet 🥶",
+            "dukkert": "Næsten! Men hos Innercise hedder det noget andet 🥶",
+            "kilt": "Den har du allerede gættet 😏 Jeg har den jo ikke på dernede.",
+            "vand": "Koldt vand, ja 🥶 Men hvad hedder det?",
+            "brian": "Mig igen? 😏 Nej. Hvad hopper jeg i?"
+          },
+          "forkert": [
+            "Nej 😏 Samme trick som før. Kig på starten af hver linje.",
+            "Haha nej. Du har det vist for varmt, køl lige af 🥶",
+            "Forkert. Selv Frederik gættede den hurtigere 😏"
+          ],
+          "rigtig": [
+            "ISBAD 🥶 Okay, du er for skarp til mig.",
+            "Jeg har rykket jer ind fra ventelisten 🔥",
+            "Husk at tjekke ind i Bruce, når I kommer. Vi ses i saunaen 🧖‍♂️"
+          ]
+        }
+      ]
+    },
+    {
       "type": "qr",
       "navn": "Check-in",
       "ikon": "🎟️",
       "klaret": "Du er tjekket ind!",
       "titel": "Check-in",
-      "overskrift": "Scan din billet",
       "kode": "INNERCISE:GUS:EBM66B5N",
       "hemmelig": "KILT-1312",
       "velkommen": "Velkommen til gus! Sauna 2 er klar 🧖",
-      "efter": "innercise",
-      "låst": "Du skal booke først 😉",
+      "efter": "samtale",
+      "låst": "I står ikke på holdet endnu 🕐",
       "logo": "bruce"
     },
     {
