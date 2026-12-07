@@ -43,7 +43,7 @@ spec:
       containers:
         - name: nginx
           # Bump to the sha-<commit> tag pushed by .github/workflows/advent.yml.
-          image: ghcr.io/fmbahrt/advent:sha-27d5b2053ae5
+          image: ghcr.io/fmbahrt/advent:sha-5e4e3fccd500
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
