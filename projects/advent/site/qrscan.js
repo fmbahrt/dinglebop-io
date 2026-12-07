@@ -80,7 +80,9 @@ export default function qrscan(cfg, { done }) {
   }
 
   const body = h("div", "qr-body");
-  body.append(h("p", "inn-h", cfg.overskrift ?? "Scan din billet"), cam.view, msg, manual);
+  // "overskrift" (optional) is a heading over the camera.
+  if (cfg.overskrift) body.append(h("p", "inn-h", cfg.overskrift));
+  body.append(cam.view, msg, manual);
   root.append(top, body);
 
   return {
