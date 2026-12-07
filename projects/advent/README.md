@@ -303,12 +303,14 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
   Med `mål.venteliste: true` skal det rigtige hold være fuldt (`ledige: 0`): så
   kommer hun på ventelisten (teksten `venteliste`) i stedet for at få en billet.
 - `samtale` (`site/samtale.js`): en SMS-samtale i Beskeder, hvor hun skal svare
-  (uge 3: Brian og KILT). Den er ikke en app, men åbnes fra Beskeder i docken, og
+  (uge 3: Brian, KILT og ISBAD). Den er ikke en app, men åbnes fra Beskeder i docken, og
   med `efter` kommer en notifikation `forsinkelse` sekunder (standard 2) efter det
   trin. `fra`, `avatar`, `beskeder` (hans beskeder, gåden sidst), `svar` (godkendte
   svar), `næsten` (`{ "skørt": "Det er IKKE et skørt 😤" }`: svar, der indeholder
-  ordet), `forkert` (på skift) og `rigtig` (hans sidste beskeder). Store/små
-  bogstaver, mellemrum, tegn og emoji tæller ikke.
+  ordet), `forkert` (på skift) og `rigtig` (hans svar, når hun har ret). `næste`
+  er en liste af flere gåder med de samme felter, som kommer i samme tråd; trinnet
+  er klaret efter den sidste. Store/små bogstaver, mellemrum, tegn og emoji tæller
+  ikke. Hvor langt hun er nået, gemmes, så tråden er der igen, når hun åbner den.
 - `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 3: billetten).
   `kode` er teksten i QR-koden, `hemmelig` er koden, der kan tastes i stedet.
   Billetten til print ligger i `qr/uge-3-gus-billet.png` (og `.svg`).

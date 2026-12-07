@@ -186,7 +186,7 @@ export default function innercise(cfg, { done }) {
       if (!s.ledige) return "Fuldt booket 😢 Find et andet hold";
       if (people > s.ledige) return `Der er kun ${s.ledige} ledig plads 😬`;
     }
-    if (people < goal.personer) return "Skal jeg ikke med? 🥲";
+    if (people < goal.personer) return "Skal I ikke med begge to?";
     if (people > goal.personer) return `Vi er kun ${goal.personer} 😄`;
     return null;
   }
