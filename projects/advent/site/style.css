@@ -1690,7 +1690,6 @@ h1 {
 .g-svg text { font-family: system-ui, sans-serif; text-anchor: middle; }
 .g-temp-label { font-size: 9px; fill: #8f5f36; }
 .g-temp { font-size: 18px; font-weight: 800; fill: #b3202c; }
-.g-us-label { font-size: 8px; fill: #fff3e0; opacity: .85; }
 .g-brian-pos { transform: translate(400px, 6px) scale(.8); transition: transform 1.1s cubic-bezier(.3, .9, .4, 1); }
 .enter .g-brian-pos { transform: translate(150px, 6px) scale(.8); }
 .enter .g-brian { animation: g-bob 1.8s ease-in-out infinite; }

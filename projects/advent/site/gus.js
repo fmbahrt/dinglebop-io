@@ -92,7 +92,6 @@ const SAUNA = `
   <g class="g-us" transform="translate(24 0)">
     <circle cx="262" cy="118" r="11" fill="#f1c7a1"/><path d="M250 150 q12 -26 24 0z" fill="#e9e4d8"/><path d="M252 112 q10 -12 20 0 q-2 -8 -10 -9 q-8 1 -10 9z" fill="#8a5a33"/>
     <circle cx="306" cy="116" r="12" fill="#f4caa6"/><path d="M293 150 q13 -28 26 0z" fill="#dfe9f1"/><path d="M294 112 q12 -14 24 0 q-2 -10 -12 -10 q-10 0 -12 10z" fill="#6b4a2e"/>
-    <text x="262" y="100" class="g-us-label">dig</text><text x="306" y="98" class="g-us-label">mig</text>
   </g>
   <!-- stove, stones, bucket -->
   <circle cx="58" cy="176" r="70" fill="url(#glow)" class="g-glow"/>
