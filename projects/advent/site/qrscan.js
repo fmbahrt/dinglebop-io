@@ -1,8 +1,9 @@
-// Step "qr": scan a QR code (a printed ticket hidden somewhere) with the camera.
-// If the camera won't cooperate, the secret code printed on the ticket works too.
+// Step "qr": scan a QR code with the camera (week 3: the Bruce sign at home).
+// If the camera will not cooperate, a link lets her type the code instead:
+// "hemmelig" (optional) or the text in the QR code itself.
 //
-//   { "type": "qr", "titel": "Innercise check-in", "kode": "INNERCISE:GUS:…",
-//     "hemmelig": "BRIAN-29", "velkommen": "Velkommen til gus! 🧖" }
+//   { "type": "qr", "titel": "Check-in", "kode": "1937", "logo": "bruce",
+//     "velkommen": "Velkommen til gus! 🧖", "hemmelig": "BRIAN-29" (optional) }
 
 import { h, button, shake } from "/felles.js";
 import { camera } from "/kamera.js";
@@ -71,7 +72,8 @@ export default function qrscan(cfg, { done }) {
     f.append(input, button("Tjek ind", "btn btn-small", () => f.requestSubmit()), m);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (clean(input.value) === clean(cfg.hemmelig) || clean(input.value) === clean(cfg.kode)) return success();
+      const v = clean(input.value);
+      if (v && (v === clean(cfg.hemmelig) || v === clean(cfg.kode))) return success();
       m.textContent = "Forkert kode 🤔";
       shake(f);
     });

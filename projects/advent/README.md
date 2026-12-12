@@ -311,9 +311,11 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
   er en liste af flere gåder med de samme felter, som kommer i samme tråd; trinnet
   er klaret efter den sidste. Store/små bogstaver, mellemrum, tegn og emoji tæller
   ikke. Hvor langt hun er nået, gemmes, så tråden er der igen, når hun åbner den.
-- `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 3: billetten).
-  `kode` er teksten i QR-koden, `hemmelig` er koden, der kan tastes i stedet.
-  Billetten til print ligger i `qr/uge-3-gus-billet.png` (og `.svg`).
+- `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 3: det rigtige
+  Bruce-skilt derhjemme, hvis QR-kode er `1937`). `kode` er teksten i QR-koden.
+  Driller kameraet, kan hun via et link taste `kode` eller `hemmelig` (valgfri)
+  i stedet.
+  `overskrift` (valgfri) er en overskrift over kameraet.
 - `gus` (`site/gus.js`): lille tegnefilm i saunaen med gusmester Brian, tre
   runder med kold dukkert imellem, hver sværere: `rytme` (tryk VIFT! i takt;
   `slag`, `takt` i ms), `duft` (gentag rækkefølgen af dufte; `fra`/`til` antal)
