@@ -18,9 +18,9 @@
       "navn": "Book",
       "ikon": "🗓️",
       "klaret": "I er på ventelisten 🕐",
-      "besked": "Book os på Brians aftengus søndag d. 13/12 efter kl. 18 – I er 2 😉",
+      "besked": "Book os på Brians aftengus søndag d. 20/12 efter kl. 18 – I er 2 😉",
       "mål": {
-        "dag": "Søn 13/12",
+        "dag": "Søn 20/12",
         "mester": "Brian",
         "efter": 18,
         "personer": 2,
@@ -28,18 +28,18 @@
       },
       "venteliste": "Fuldt booket… men I står på ventelisten. Vi giver besked, hvis der bliver plads 🤞",
       "dage": [
-        "Man 7/12",
-        "Tir 8/12",
-        "Ons 9/12",
-        "Tor 10/12",
-        "Fre 11/12",
-        "Lør 12/12",
-        "Søn 13/12"
+        "Man 14/12",
+        "Tir 15/12",
+        "Ons 16/12",
+        "Tor 17/12",
+        "Fre 18/12",
+        "Lør 19/12",
+        "Søn 20/12"
       ],
       "startdag": 0,
       "hold": [
         {
-          "dag": "Man 7/12",
+          "dag": "Man 14/12",
           "tid": "18:30",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Mette",
@@ -48,7 +48,7 @@
           "tekst": "Saunagus, åndedræt, dufte og isbad"
         },
         {
-          "dag": "Tir 8/12",
+          "dag": "Tir 15/12",
           "tid": "12:00",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Jonas",
@@ -57,7 +57,7 @@
           "tekst": "Saunagus, åndedræt, dufte og isbad"
         },
         {
-          "dag": "Tir 8/12",
+          "dag": "Tir 15/12",
           "tid": "18:30",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Brian",
@@ -67,7 +67,7 @@
           "venteliste": 4
         },
         {
-          "dag": "Ons 9/12",
+          "dag": "Ons 16/12",
           "tid": "18:00",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Sofie",
@@ -76,7 +76,7 @@
           "tekst": "Saunagus, åndedræt, dufte og isbad"
         },
         {
-          "dag": "Tor 10/12",
+          "dag": "Tor 17/12",
           "tid": "19:00",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Brian",
@@ -85,7 +85,7 @@
           "tekst": "Saunagus, åndedræt, dufte og isbad"
         },
         {
-          "dag": "Fre 11/12",
+          "dag": "Fre 18/12",
           "tid": "17:30",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Jonas",
@@ -94,7 +94,7 @@
           "tekst": "Saunagus, åndedræt, dufte og isbad"
         },
         {
-          "dag": "Fre 11/12",
+          "dag": "Fre 18/12",
           "tid": "19:00",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Brian",
@@ -103,7 +103,7 @@
           "tekst": "Brian sætter weekenden i gang 🔥"
         },
         {
-          "dag": "Lør 12/12",
+          "dag": "Lør 19/12",
           "tid": "10:00",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Mette",
@@ -112,7 +112,7 @@
           "tekst": "Mint, åndedræt og havbad"
         },
         {
-          "dag": "Lør 12/12",
+          "dag": "Lør 19/12",
           "tid": "19:30",
           "titel": "Sydhavn - Is & ild",
           "mester": "Brian",
@@ -121,7 +121,7 @@
           "tekst": "Eukalyptus, tobaksolie og iskold afslutning"
         },
         {
-          "dag": "Søn 13/12",
+          "dag": "Søn 20/12",
           "tid": "10:00",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Brian",
@@ -130,7 +130,7 @@
           "tekst": "Brian om morgenen. Kaffe bagefter ☕"
         },
         {
-          "dag": "Søn 13/12",
+          "dag": "Søn 20/12",
           "tid": "17:00",
           "titel": "Sydhavn - Honning-gus",
           "mester": "Brian",
@@ -139,7 +139,7 @@
           "tekst": "Honning, havsalt og isbad"
         },
         {
-          "dag": "Søn 13/12",
+          "dag": "Søn 20/12",
           "tid": "18:30",
           "titel": "Sydhavn - Saunagus og isbad",
           "mester": "Mette",
@@ -148,7 +148,7 @@
           "tekst": "Saunagus, åndedræt, dufte og isbad"
         },
         {
-          "dag": "Søn 13/12",
+          "dag": "Søn 20/12",
           "tid": "19:30",
           "titel": "Sydhavn - Is & ild",
           "mester": "Brian",
@@ -158,7 +158,7 @@
           "venteliste": 7
         },
         {
-          "dag": "Søn 13/12",
+          "dag": "Søn 20/12",
           "tid": "21:00",
           "titel": "Sydhavn - Midnatsgus",
           "mester": "Birgitte",
