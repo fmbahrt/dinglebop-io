@@ -1,8 +1,9 @@
-// Step "qr": scan a QR code (a printed ticket hidden somewhere) with the camera.
-// If the camera won't cooperate, the secret code printed on the ticket works too.
+// Step "qr": scan a QR code with the camera (week 3: the Bruce sign at home).
+// With "hemmelig" a link lets her type that code instead, if the camera will not
+// cooperate; without it, only the QR code itself works.
 //
-//   { "type": "qr", "titel": "Innercise check-in", "kode": "INNERCISE:GUS:…",
-//     "hemmelig": "BRIAN-29", "velkommen": "Velkommen til gus! 🧖" }
+//   { "type": "qr", "titel": "Check-in", "kode": "1937", "logo": "bruce",
+//     "velkommen": "Velkommen til gus! 🧖", "hemmelig": "BRIAN-29" (optional) }
 
 import { h, button, shake } from "/felles.js";
 import { camera } from "/kamera.js";
@@ -60,7 +61,7 @@ export default function qrscan(cfg, { done }) {
     });
   });
 
-  const manual = button("Driller scanneren? Indtast den hemmelige kode", "link-btn", () => manual.replaceWith(form()));
+  const manual = cfg.hemmelig && button("Driller scanneren? Indtast den hemmelige kode", "link-btn", () => manual.replaceWith(form()));
   function form() {
     const f = h("form", "manual");
     const input = h("input");
@@ -71,7 +72,7 @@ export default function qrscan(cfg, { done }) {
     f.append(input, button("Tjek ind", "btn btn-small", () => f.requestSubmit()), m);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (clean(input.value) === clean(cfg.hemmelig) || clean(input.value) === clean(cfg.kode)) return success();
+      if (clean(input.value) === clean(cfg.hemmelig)) return success();
       m.textContent = "Forkert kode 🤔";
       shake(f);
     });
@@ -82,7 +83,8 @@ export default function qrscan(cfg, { done }) {
   const body = h("div", "qr-body");
   // "overskrift" (optional) is a heading over the camera.
   if (cfg.overskrift) body.append(h("p", "inn-h", cfg.overskrift));
-  body.append(cam.view, msg, manual);
+  body.append(cam.view, msg);
+  if (manual) body.append(manual);
   root.append(top, body);
 
   return {

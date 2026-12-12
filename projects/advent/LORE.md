@@ -94,8 +94,8 @@ stilles til de fire tal i rækkefølge: rum 1, 2, 3, 4.**
 - **Historien:** Finn er jaloux på Brian, for vi snakker om ham hele tiden ("Har du set Brians kilt?"). Så han har givet tredje ciffer til Brian: *"Hvis han er så fantastisk, kan han jo passe på det."* Brian blev betalt med en godbid (tog to). Hun skal booke gussen, tjekke ind og overleve tre runder med Brian.
 - **Finns motiv:** Jalousi. Saunaen er det eneste sted, han ikke kan komme med, og når vi kommer hjem, taler vi kun om Brian. Han prøvede selv at vifte med et håndklæde. Han spiste det.
 - **Cifret:** Efter gusen skriver Brian selv til hende med cifret (Finn bad ham holde tæt, han tog to godbidder).
-- **Gåden (spoiler):** Book i Innercise: søndag 13/12 kl. 19:30 med Brian, 2 pladser. Holdet er fuldt, så de kommer på ventelisten (nr. 8). 2 sekunder efter skriver Brian på SMS med en sjofel gåde, hvor linjerne starter med K-I-L-T: svaret er **kilt**. Han svarer flabet og giver en gåde mere, hvor linjerne starter med I-S-B-A-D: svaret er **isbad**. Så rykker han dem ind. Tjek ind i Bruce ved at scanne QR-billetten, der er gemt derhjemme (eller taste koden `KILT-1312`). Telefonen lægges væk. Gus: vift i takt, gentag duftene, helikopter-vift.
-- **Rekvisitter:** Den printede billet: `qr/uge-3-gus-billet.png`. Gem den et sted.
+- **Gåden (spoiler):** Book i Innercise: søndag 13/12 kl. 19:30 med Brian, 2 pladser. Holdet er fuldt, så de kommer på ventelisten (nr. 8). 2 sekunder efter skriver Brian på SMS med en sjofel gåde, hvor linjerne starter med K-I-L-T: svaret er **kilt**. Han svarer flabet og giver en gåde mere, hvor linjerne starter med I-S-B-A-D: svaret er **isbad**. Så rykker han dem ind. Tjek ind i Bruce ved at scanne QR-koden på det rigtige Bruce-skilt derhjemme (koden er `1937`; der er ingen kode at taste i stedet). Telefonen lægges væk. Gus: vift i takt, gentag duftene, helikopter-vift.
+- **Rekvisitter:** Bruce-skiltet med QR-koden. Gem det et sted.
 - **Video-idéer:**
   - Finn foran saunaen/badeværelset med et håndklæde om halsen: *"Brian er min mand på indersiden."*
   - Finn "ringer" til Brian (telefon ved øret): *"Ja… ja… hun kommer. Hold tæt. To godbidder, sagde du?"*
@@ -135,7 +135,8 @@ stilles til de fire tal i rækkefølge: rum 1, 2, 3, 4.**
 - [x] Sæt `"tal"` i `opgave.json` (4 9 7 6)
 - [ ] Stil hængelåsen til 4976 (rum 1 → 4)
 - [ ] Print QR-koden (`qr/forside.png`). Den peger nu på introen `/0-nun8bGHjmO4x73BKgnNA` (Finns brev, så find Kusama-plakaten), som sender hende videre til forsiden. En gammel print til `/` virker ikke længere.
-- [ ] Kusama-plakaten skal hænge, hvor den hænger nu (genkendelsen er lavet ud fra et foto af den på væggen). og gus-billetten (`qr/uge-3-gus-billet.png`)
+- [ ] Kusama-plakaten skal hænge, hvor den hænger nu (genkendelsen er lavet ud fra et foto af den på væggen).
+- [ ] Gem Bruce-skiltet (QR `1937`) til rum 3
 - [ ] Find paraply, kuffert og vinglas frem til rum 2 (og Finn 🐶)
 - [ ] Køb en Panda-pose til rum 2
 - [ ] Test melodilåsen i rum 4 med rigtigt nynnen (`?debug` viser, hvilken sang den gætter på)
