@@ -1,6 +1,6 @@
 // Step "qr": scan a QR code with the camera (week 3: the Bruce sign at home).
-// With "hemmelig" a link lets her type that code instead, if the camera will not
-// cooperate; without it, only the QR code itself works.
+// If the camera will not cooperate, a link lets her type the code instead:
+// "hemmelig" (optional) or the text in the QR code itself.
 //
 //   { "type": "qr", "titel": "Check-in", "kode": "1937", "logo": "bruce",
 //     "velkommen": "Velkommen til gus! 🧖", "hemmelig": "BRIAN-29" (optional) }
@@ -61,7 +61,7 @@ export default function qrscan(cfg, { done }) {
     });
   });
 
-  const manual = cfg.hemmelig && button("Driller scanneren? Indtast den hemmelige kode", "link-btn", () => manual.replaceWith(form()));
+  const manual = button("Driller scanneren? Indtast den hemmelige kode", "link-btn", () => manual.replaceWith(form()));
   function form() {
     const f = h("form", "manual");
     const input = h("input");
@@ -72,7 +72,8 @@ export default function qrscan(cfg, { done }) {
     f.append(input, button("Tjek ind", "btn btn-small", () => f.requestSubmit()), m);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (clean(input.value) === clean(cfg.hemmelig)) return success();
+      const v = clean(input.value);
+      if (v && (v === clean(cfg.hemmelig) || v === clean(cfg.kode))) return success();
       m.textContent = "Forkert kode 🤔";
       shake(f);
     });
@@ -83,8 +84,7 @@ export default function qrscan(cfg, { done }) {
   const body = h("div", "qr-body");
   // "overskrift" (optional) is a heading over the camera.
   if (cfg.overskrift) body.append(h("p", "inn-h", cfg.overskrift));
-  body.append(cam.view, msg);
-  if (manual) body.append(manual);
+  body.append(cam.view, msg, manual);
   root.append(top, body);
 
   return {

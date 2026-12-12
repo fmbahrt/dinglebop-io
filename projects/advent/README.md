@@ -313,8 +313,8 @@ fanen er åben (også på tværs af links); `?nodebug` slår det fra.
   ikke. Hvor langt hun er nået, gemmes, så tråden er der igen, når hun åbner den.
 - `qr` (`site/qrscan.js`): scan en QR-kode med kameraet (uge 3: det rigtige
   Bruce-skilt derhjemme, hvis QR-kode er `1937`). `kode` er teksten i QR-koden.
-  `hemmelig` (valgfri) er en kode, der kan tastes i stedet; uden den er der intet
-  link, og kun QR-koden virker.
+  Driller kameraet, kan hun via et link taste `kode` eller `hemmelig` (valgfri)
+  i stedet.
   `overskrift` (valgfri) er en overskrift over kameraet.
 - `gus` (`site/gus.js`): lille tegnefilm i saunaen med gusmester Brian, tre
   runder med kold dukkert imellem, hver sværere: `rytme` (tryk VIFT! i takt;
